@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+.dart_tool/
+build/
+.packages
+pubspec.lock
+__pycache__/
+.venv/
+*.log
+.DS_Store

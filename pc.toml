@@ -1,0 +1,23 @@
+# PyCentric Workspace Configuration (ADR-L0-CLI-01, ADR-L0-DX-07)
+schema_version = "1.0.0"
+
+[project]
+name = "pc_qr"
+version = "0.1.0"
+layer = "layer1_core_platform"
+kind = "sdk"
+
+[toolchain]
+node = ">=22.0.0"
+flutter = ">=3.24.0"
+task = ">=3.38.0"
+
+[tasks]
+install = "install"
+fmt = "fmt"
+lint = "lint"
+"test:fast" = "test:fast"
+test = "test"
+audit = "audit"
+clean = "clean"
+ci = "ci"

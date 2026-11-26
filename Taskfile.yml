@@ -1,0 +1,59 @@
+version: '3'
+
+tasks:
+  default:
+    desc: 'List available tasks'
+    cmds:
+      - task --list
+
+  install:
+    desc: 'Install Web and Flutter dependencies (ADR-L0-DX-07)'
+    cmds:
+      - cmd: npm install
+        dir: web
+      - cmd: flutter pub get
+        dir: flutter
+
+  fmt:
+    desc: 'Format Web and Flutter sources'
+    cmds:
+      - cmd: dart format lib test
+        dir: flutter
+
+  lint:
+    desc: 'Typecheck Web SDK and analyze Flutter SDK'
+    cmds:
+      - cmd: npx tsc --noEmit
+        dir: web
+      - cmd: flutter analyze
+        dir: flutter
+
+  test:fast:
+    desc: 'Run fast Web and Flutter unit/widget tests'
+    cmds:
+      - cmd: npx vitest run
+        dir: web
+      - cmd: flutter test
+        dir: flutter
+
+  test:
+    desc: 'Run full Web and Flutter test suites'
+    cmds:
+      - task: test:fast
+
+  audit:
+    desc: 'Verify zero Unicode em-dash/en-dash and zero forbidden AI SDK imports'
+    cmds:
+      - 'python3 -c "import pathlib,sys; exts={''.md'',''.py'',''.ts'',''.tsx'',''.dart'',''.yaml'',''.yml'',''.toml'',''.json'',''.css''}; skip={''node_modules'',''.git'',''.dart_tool'',''build'',''dist'',''coverage''}; bad=[str(p) for p in pathlib.Path(''.'').rglob(''*'') if p.is_file() and p.suffix in exts and not any(s in p.parts for s in skip) and (''\u2014'' in p.read_text(encoding=''utf-8'',errors=''ignore'') or ''\u2013'' in p.read_text(encoding=''utf-8'',errors=''ignore'') or ''@google/genai'' in p.read_text(encoding=''utf-8'',errors=''ignore''))]; print(bad) if bad else None; sys.exit(1 if bad else 0)"'
+
+  clean:
+    desc: 'Remove build and test artifacts'
+    cmds:
+      - rm -rf web/dist web/coverage flutter/build flutter/.dart_tool
+
+  ci:
+    desc: 'Run unified ADR-L0-DX-07 SDK CI pipeline'
+    cmds:
+      - task: audit
+      - task: lint
+      - task: test:fast

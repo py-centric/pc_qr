@@ -1,0 +1,195 @@
+{
+  "schemaVersion": "1.0.0",
+  "valid": [
+    {
+      "name": "table_payload_without_expiry",
+      "raw": "pcqr1.eyJrIjoidGFibGUiLCJpZCI6InRibC0xMiIsImlhdCI6MTc2NDE0MDAwMCwidCI6Im9hay1iaXN0cm8tY3B0IiwibSI6eyJ6b25lIjoicGF0aW8iLCJzZWF0cyI6NH19.sig_table_a1",
+      "signingInput": "pcqr1.eyJrIjoidGFibGUiLCJpZCI6InRibC0xMiIsImlhdCI6MTc2NDE0MDAwMCwidCI6Im9hay1iaXN0cm8tY3B0IiwibSI6eyJ6b25lIjoicGF0aW8iLCJzZWF0cyI6NH19",
+      "signature": "sig_table_a1",
+      "nowSec": 1764140050,
+      "clockSkewSec": 30,
+      "expected": {
+        "version": 1,
+        "kind": "table",
+        "id": "tbl-12",
+        "iat": 1764140000,
+        "tenantId": "oak-bistro-cpt",
+        "meta": {
+          "zone": "patio",
+          "seats": 4
+        }
+      }
+    },
+    {
+      "name": "invite_payload_with_expiry_and_bool_meta",
+      "raw": "pcqr1.eyJrIjoiaW52aXRlIiwiaWQiOiJpbnYtOTk4MSIsImlhdCI6MTc2NDE0MDAwMCwiZXhwIjoxNzY0MjI2NDAwLCJ0IjoiY2xhcmEtanVsaWFuIiwibSI6eyJwbHVzT25lIjp0cnVlfX0.sig_invite_b2",
+      "signingInput": "pcqr1.eyJrIjoiaW52aXRlIiwiaWQiOiJpbnYtOTk4MSIsImlhdCI6MTc2NDE0MDAwMCwiZXhwIjoxNzY0MjI2NDAwLCJ0IjoiY2xhcmEtanVsaWFuIiwibSI6eyJwbHVzT25lIjp0cnVlfX0",
+      "signature": "sig_invite_b2",
+      "nowSec": 1764140500,
+      "clockSkewSec": 30,
+      "expected": {
+        "version": 1,
+        "kind": "invite",
+        "id": "inv-9981",
+        "iat": 1764140000,
+        "exp": 1764226400,
+        "tenantId": "clara-julian",
+        "meta": {
+          "plusOne": true
+        }
+      }
+    },
+    {
+      "name": "ticket_payload_within_nbf_and_exp",
+      "raw": "pcqr1.eyJrIjoidGlja2V0IiwiaWQiOiJ0a3QtNDQxIiwiaWF0IjoxNzY0MTQwMDAwLCJuYmYiOjE3NjQxNDAxMDAsImV4cCI6MTc2NDE0MDQwMCwidCI6Im1lc2gtcGl0LWpoYiJ9.sig_ticket_c3",
+      "signingInput": "pcqr1.eyJrIjoidGlja2V0IiwiaWQiOiJ0a3QtNDQxIiwiaWF0IjoxNzY0MTQwMDAwLCJuYmYiOjE3NjQxNDAxMDAsImV4cCI6MTc2NDE0MDQwMCwidCI6Im1lc2gtcGl0LWpoYiJ9",
+      "signature": "sig_ticket_c3",
+      "nowSec": 1764140200,
+      "clockSkewSec": 30,
+      "expected": {
+        "version": 1,
+        "kind": "ticket",
+        "id": "tkt-441",
+        "iat": 1764140000,
+        "nbf": 1764140100,
+        "exp": 1764140400,
+        "tenantId": "mesh-pit-jhb"
+      }
+    },
+    {
+      "name": "ticket_payload_within_nbf_clock_skew",
+      "raw": "pcqr1.eyJrIjoidGlja2V0IiwiaWQiOiJ0a3QtNDQxIiwiaWF0IjoxNzY0MTQwMDAwLCJuYmYiOjE3NjQxNDAxMDAsImV4cCI6MTc2NDE0MDQwMCwidCI6Im1lc2gtcGl0LWpoYiJ9.sig_ticket_c3",
+      "signingInput": "pcqr1.eyJrIjoidGlja2V0IiwiaWQiOiJ0a3QtNDQxIiwiaWF0IjoxNzY0MTQwMDAwLCJuYmYiOjE3NjQxNDAxMDAsImV4cCI6MTc2NDE0MDQwMCwidCI6Im1lc2gtcGl0LWpoYiJ9",
+      "signature": "sig_ticket_c3",
+      "nowSec": 1764140075,
+      "clockSkewSec": 30,
+      "expected": {
+        "version": 1,
+        "kind": "ticket",
+        "id": "tkt-441",
+        "iat": 1764140000,
+        "nbf": 1764140100,
+        "exp": 1764140400,
+        "tenantId": "mesh-pit-jhb"
+      }
+    },
+    {
+      "name": "checkin_payload_within_exp_clock_skew",
+      "raw": "pcqr1.eyJrIjoiY2hlY2tpbiIsImlkIjoiY2hrLTc3MiIsImlhdCI6MTc2NDE0MDAwMCwiZXhwIjoxNzY0MTQwMDYwLCJtIjp7ImdhdGUiOiJBMiJ9fQ.sig_checkin_d4",
+      "signingInput": "pcqr1.eyJrIjoiY2hlY2tpbiIsImlkIjoiY2hrLTc3MiIsImlhdCI6MTc2NDE0MDAwMCwiZXhwIjoxNzY0MTQwMDYwLCJtIjp7ImdhdGUiOiJBMiJ9fQ",
+      "signature": "sig_checkin_d4",
+      "nowSec": 1764140085,
+      "clockSkewSec": 30,
+      "expected": {
+        "version": 1,
+        "kind": "checkin",
+        "id": "chk-772",
+        "iat": 1764140000,
+        "exp": 1764140060,
+        "meta": {
+          "gate": "A2"
+        }
+      }
+    },
+    {
+      "name": "generic_minimal_payload",
+      "raw": "pcqr1.eyJrIjoiZ2VuZXJpYyIsImlkIjoicmVmLTAwMSIsImlhdCI6MTc2NDE0MDAwMH0.sig_generic_e5",
+      "signingInput": "pcqr1.eyJrIjoiZ2VuZXJpYyIsImlkIjoicmVmLTAwMSIsImlhdCI6MTc2NDE0MDAwMH0",
+      "signature": "sig_generic_e5",
+      "nowSec": 1764140000,
+      "clockSkewSec": 0,
+      "expected": {
+        "version": 1,
+        "kind": "generic",
+        "id": "ref-001",
+        "iat": 1764140000
+      }
+    }
+  ],
+  "invalid": [
+    {
+      "name": "empty_string",
+      "raw": "   ",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "EMPTY_INPUT"
+    },
+    {
+      "name": "wrong_segment_count",
+      "raw": "pcqr1.only_two_parts",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "INVALID_FORMAT"
+    },
+    {
+      "name": "unsupported_version",
+      "raw": "pcqr2.eyJrIjoidGFibGUifQ.sig123",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "UNSUPPORTED_VERSION"
+    },
+    {
+      "name": "invalid_base64_chars",
+      "raw": "pcqr1.not*valid*base64!.sig123",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "INVALID_BASE64"
+    },
+    {
+      "name": "invalid_json_array",
+      "raw": "pcqr1.WyJub3QiLCJhbiIsIm9iamVjdCJd.sig_valid_01",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "INVALID_JSON"
+    },
+    {
+      "name": "unknown_kind",
+      "raw": "pcqr1.eyJrIjoidW5rbm93biIsImlkIjoieDEiLCJpYXQiOjE3NjQxNDAwMDB9.sig_valid_01",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "INVALID_KIND"
+    },
+    {
+      "name": "missing_id",
+      "raw": "pcqr1.eyJrIjoidGFibGUiLCJpZCI6IiAgICIsImlhdCI6MTc2NDE0MDAwMH0.sig_valid_01",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "MISSING_ID"
+    },
+    {
+      "name": "exp_before_iat",
+      "raw": "pcqr1.eyJrIjoidGlja2V0IiwiaWQiOiJ0MSIsImlhdCI6MTc2NDE0MDUwMCwiZXhwIjoxNzY0MTQwNDAwfQ.sig_valid_01",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "INVALID_TIMESTAMPS"
+    },
+    {
+      "name": "nested_object_metadata_rejected",
+      "raw": "pcqr1.eyJrIjoidGFibGUiLCJpZCI6InQxIiwiaWF0IjoxNzY0MTQwMDAwLCJtIjp7Im5lc3RlZCI6eyJhIjoxfX19.sig_valid_01",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "INVALID_METADATA"
+    },
+    {
+      "name": "invalid_signature_format",
+      "raw": "pcqr1.eyJrIjoiZ2VuZXJpYyIsImlkIjoicmVmLTAwMSIsImlhdCI6MTc2NDE0MDAwMH0.bad sig!",
+      "nowSec": 1764140000,
+      "clockSkewSec": 30,
+      "expectedError": "INVALID_SIGNATURE_FORMAT"
+    },
+    {
+      "name": "expired_past_clock_skew",
+      "raw": "pcqr1.eyJrIjoiY2hlY2tpbiIsImlkIjoiY2hrLTc3MiIsImlhdCI6MTc2NDE0MDAwMCwiZXhwIjoxNzY0MTQwMDYwLCJtIjp7ImdhdGUiOiJBMiJ9fQ.sig_checkin_d4",
+      "nowSec": 1764140091,
+      "clockSkewSec": 30,
+      "expectedError": "EXPIRED"
+    },
+    {
+      "name": "not_yet_valid_before_clock_skew",
+      "raw": "pcqr1.eyJrIjoidGlja2V0IiwiaWQiOiJ0a3QtNDQxIiwiaWF0IjoxNzY0MTQwMDAwLCJuYmYiOjE3NjQxNDAxMDAsImV4cCI6MTc2NDE0MDQwMCwidCI6Im1lc2gtcGl0LWpoYiJ9.sig_ticket_c3",
+      "nowSec": 1764140069,
+      "clockSkewSec": 30,
+      "expectedError": "NOT_YET_VALID"
+    }
+  ]
+}
