@@ -1,0 +1,38 @@
+# Sovereign Release Package Contract for pc_qr (Layer 1 Core Platform)
+# Governs air-gapped local Artifactory distribution (ADR-L0-SEC-01 / ADR-L0-DX-07).
+
+[package]
+name = "pc_qr"
+layer = "L1_core_platform"
+delivery_mode = "reusable-sdk-library"
+public_registry_publish = false
+sbom_format = "cyclonedx-json"
+attestation_required = true
+
+[artifactory]
+npm_registry = "http://127.0.0.1:4873/"
+pypi_registry = "http://127.0.0.1:8081/simple/"
+cargo_registry = "http://127.0.0.1:8081/crates/"
+pub_registry = "http://127.0.0.1:8081/pub/"
+
+[[artifacts]]
+ecosystem = "npm"
+package_name = "@pycentric/qr"
+version = "0.1.0"
+manifest = "web/package.json"
+registry_url = "http://127.0.0.1:4873/"
+registry_kind = "sovereign-verdaccio"
+build_cmd = "npm --prefix web run build"
+publish_policy = "sovereign-artifactory"
+license = "AGPL-3.0-or-later OR LicenseRef-PyCentric-Commercial"
+
+[[artifacts]]
+ecosystem = "dart_flutter"
+package_name = "pc_qr"
+version = "0.1.0"
+manifest = "flutter/pubspec.yaml"
+registry_url = "http://127.0.0.1:8081/pub/"
+registry_kind = "sovereign-pub-registry"
+build_cmd = "flutter test --directory flutter"
+publish_policy = "private-git-or-path-dependency"
+license = "Proprietary"

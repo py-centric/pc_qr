@@ -1,0 +1,50 @@
+#!/usr/bin/env -S cordon run -f
+# Canonical Cordon TOML Environment for pc_qr (ADR-L0-SEC-02, ADR-L0-DX-07)
+
+[environment]
+name = "pc-qr"
+base_profile = "package-build"
+description = "Isolated Dart/Flutter + TypeScript library/kit sandbox for pc_qr"
+workdir = "."
+
+[filesystem]
+readonly_mounts = [
+  "/usr",
+  "/lib",
+  "/lib64",
+  "/bin"
+]
+masked_binaries = [
+  "/usr/bin/docker",
+  "/usr/bin/podman",
+  "/usr/bin/ssh",
+  "/usr/bin/scp",
+  "/usr/bin/nc",
+  "/usr/bin/socat"
+]
+masked_dirs = [
+  "~/.ssh",
+  "~/.aws",
+  "~/.gnupg",
+  "~/.kube"
+]
+
+[network]
+allowed_domains = [
+  "127.0.0.1",
+  "localhost",
+  "registry.npmjs.org",
+  "pub.dev",
+  "storage.googleapis.com"
+]
+denied_domains = [
+  "169.254.169.254",
+  "metadata.google.internal",
+  "pastebin.com",
+  "transfer.sh",
+  "webhook.site",
+  "ngrok.io"
+]
+
+[runtime]
+cmd = ["task", "test:fast"]

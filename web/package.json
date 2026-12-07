@@ -2,7 +2,7 @@
   "name": "@pycentric/qr",
   "version": "0.1.0",
   "description": "PyCentric shared QR code generator, compact payload codec, rotating QR scheduler, and accessible scanner for React 19",
-  "license": "AGPL-3.0-or-later OR LicenseRef-PyCentric-Commercial",
+  "license": "UNLICENSED",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

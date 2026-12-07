@@ -1,0 +1,10 @@
+# Smoke test for pc_qr (ADR-L0-DX-07)
+# Verify Cordon sandbox posture and library/CLI readiness.
+
+## Step 1: Cordon posture
+EXEC cordon config validate --file .cordon.toml
+Expect: 0
+
+## Step 2: Library readiness
+EXEC task --list
+Expect: 0

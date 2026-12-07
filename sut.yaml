@@ -1,0 +1,10 @@
+# System Under Test for pc_qr (ADR-L0-DX-07)
+name: "pc_qr"
+type: CLI
+security_allowlist:
+  allowed_paths: []
+  allowed_cli_commands:
+    - "cordon"
+    - "task"
+max_parallel_connections: 5
+retention_days: 30
