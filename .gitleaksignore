@@ -1,0 +1,10 @@
+# false positive: verified false positive (code identifier / test key / lockfile / doc sample)
+test_vectors/qr_payload_vectors.json:grafana-api-key:7
+# false positive: verified false positive (code identifier / test key / lockfile / doc sample)
+test_vectors/qr_payload_vectors.json:grafana-api-key:26
+# false positive: verified false positive (code identifier / test key / lockfile / doc sample)
+test_vectors/qr_payload_vectors.json:grafana-api-key:45
+# false positive: verified false positive (code identifier / test key / lockfile / doc sample)
+test_vectors/qr_payload_vectors.json:grafana-api-key:62
+# false positive: verified false positive (code identifier / test key / lockfile / doc sample)
+test_vectors/qr_payload_vectors.json:grafana-api-key:79
