@@ -9,3 +9,7 @@ __pycache__/
 .venv/
 *.log
 .DS_Store
+.pytest_cache/
+.ruff_cache/
+target/
+.coverage

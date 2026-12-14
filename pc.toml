@@ -2,7 +2,9 @@
 schema_version = "1.0.0"
 
 [project]
-license = "LicenseRef-PyCentric-Proprietary"
+engagement_tier = "internal"
+license = "AGPL-3.0-or-later OR LicenseRef-PyCentric-Commercial"
+license_posture = "dual-licensed"
 name = "pc_qr"
 version = "0.1.0"
 layer = "layer1_core_platform"
