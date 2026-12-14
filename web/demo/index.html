@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-calm="false">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>pc_qr Interactive Demo</title>
+  <style>
+    :root[data-theme="dark"] { --bg: #0b0f19; --surface: #111827; --text: #f8fafc; --muted: #94a3b8; --border: rgba(148,163,184,0.22); --accent: #7c3aed; --pc-bg-surface: #111827; --pc-text-primary: #f8fafc; }
+    :root[data-theme="light"] { --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #475569; --border: #cbd5e1; --accent: #5b21b6; --pc-bg-surface: #ffffff; --pc-text-primary: #0f172a; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+    .demo-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 0.9rem 1.5rem; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .demo-controls { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .demo-btn { border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: 999px; padding: 0.45rem 0.95rem; font-weight: 600; cursor: pointer; }
+    .demo-btn[aria-pressed="true"] { border-color: var(--accent); background: rgba(124, 58, 237, 0.16); }
+    main { max-width: 1200px; margin: 1.5rem auto; padding: 0 1.5rem 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.25rem; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.25rem; display: grid; gap: 0.85rem; }
+    input, select { padding: 0.55rem 0.75rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); width: 100%; }
+    pre { margin: 0; padding: 0.75rem; border-radius: 10px; background: rgba(2,6,23,0.4); overflow-x: auto; font-size: 0.8rem; }
+    html[data-calm="true"], html[data-calm="true"] *, html[data-calm="true"] *::before, html[data-calm="true"] *::after {
+      animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important;
+    }
+    html[data-calm="true"] { filter: saturate(0.72) contrast(0.95); }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
