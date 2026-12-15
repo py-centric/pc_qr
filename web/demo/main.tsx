@@ -5,6 +5,7 @@ import {
   parseQrPayload,
   QR_PAYLOAD_KINDS,
   QrCode,
+  type QrErrorCorrectionLevel,
   type QrPayloadKind,
 } from '../src/index';
 
@@ -13,6 +14,8 @@ function DemoApp() {
   const [entityId, setEntityId] = useState('za-campus-gate-01');
   const [tenantId, setTenantId] = useState('kloofview-secondary');
   const [signature, setSignature] = useState('ed25519_demo_sig_01');
+  const [size, setSize] = useState<number>(260);
+  const [ecLevel, setEcLevel] = useState<QrErrorCorrectionLevel>('M');
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [calm, setCalm] = useState<boolean>(() => {
     try { return window.localStorage.getItem('pycentric_calm_mode') === 'true'; } catch { return false; }
@@ -68,14 +71,29 @@ function DemoApp() {
           <label>Signature Token
             <input value={signature} onChange={(e) => setSignature(e.target.value)} />
           </label>
+          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+            <label>QR Size (px)
+              <select aria-label="QR Size" value={size} onChange={(e) => setSize(Number(e.target.value))}>
+                {[160, 220, 260, 320].map((px) => <option key={px} value={px}>{px}px</option>)}
+              </select>
+            </label>
+            <label>Error Correction (ECC)
+              <select aria-label="Error Correction" value={ecLevel} onChange={(e) => setEcLevel(e.target.value as QrErrorCorrectionLevel)}>
+                {(['L', 'M', 'Q', 'H'] as const).map((lvl) => <option key={lvl} value={lvl}>{lvl}</option>)}
+              </select>
+            </label>
+          </div>
           <pre>{encoded.ok ? encoded.value : encoded.error.message}</pre>
           {parsed && <pre>{JSON.stringify(parsed, null, 2)}</pre>}
         </section>
         <section className="card" style={{ justifyItems: 'center', alignContent: 'center' }}>
-          <h2 style={{ margin: 0, fontSize: '1rem' }}>Deterministic Vector QR</h2>
+          <h2 style={{ margin: 0, fontSize: '1rem' }}>Deterministic Vector QR ({size}px, ECC {ecLevel})</h2>
           <QrCode
             value={encoded.ok ? encoded.value : 'pcqr1.invalid'}
-            size={260}
+            size={size}
+            ecLevel={ecLevel}
+            fgColor="#0f172a"
+            bgColor="#ffffff"
             showDownloadButton
             downloadFilename={`pycentric-${kind}.svg`}
           />
